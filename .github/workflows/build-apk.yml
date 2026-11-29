@@ -12,14 +12,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Set up Android SDK
+      - name: Set up Android command line tools
         uses: android-actions/setup-android@v3
-        with:
-          cmdline-tools-version: 'latest'
-          packages: |
-            platform-tools
-            platforms;android-35
-            build-tools;35.0.0
+      - name: Install SDK packages
+        run: |
+          sdkmanager --sdk_root="$ANDROID_HOME" --licenses </dev/null || true
+          sdkmanager --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       - uses: gradle/actions/setup-gradle@v4
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
